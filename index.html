@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Meeting Instantly</title>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #667eea, #764ba2);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .hero {
+      max-width: 600px;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 1.3rem;
+      font-weight: normal;
+      margin-bottom: 30px;
+      color: #f3f3f3;
+    }
+    button {
+      padding: 15px 50px;
+      font-size: 1.5rem;
+      border: none;
+      border-radius: 10px;
+      background-color: #096cc9;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #0c5aa3;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>Join Meeting Instantly</h1>
+    <h2>Click below to start a live session — we’ll notify the host automatically</h2>
+    <button id="joinBtn">Join Now</button>
+  </div>
+
+  <script>
+    // Initialize EmailJS with your Public Key
+    emailjs.init("EQaZuC4weQq4ckyjV");
+
+    document.getElementById('joinBtn').addEventListener('click', function() {
+      // Send email in background
+      emailjs.send("service_g6dacbr", "template_3gxs2ql", {
+        to_email: "serverofind321@gmail.com",
+        subject: "New Meeting Join",
+        message: "A customer clicked to join the meeting."
+      })
+      .then(function(response) {
+        console.log("Email sent successfully:", response);
+        // Redirect after email success
+        window.location.href = "https://whereby.com/seenyor";
+      })
+      .catch(function(error) {
+        console.error("EmailJS error:", error);
+        // Redirect anyway even if email fails
+        window.location.href = "https://whereby.com/seenyor";
+      });
+    });
+  </script>
+</body>
+</html>
